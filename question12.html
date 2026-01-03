@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Question 12 - Conditionals and Loops</title>
+    <style>
+      body {
+        font-family: Arial;
+        margin: 40px;
+      }
+      button {
+        padding: 10px 20px;
+        margin: 10px;
+      }
+      #output {
+        margin-top: 20px;
+        background: #f0f0f0;
+        padding: 15px;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Conditional Statements and Loops Demo</h2>
+    <button onclick="checkNumber()">Check Number (If-Else)</button>
+    <button onclick="forLoop()">For Loop</button>
+    <button onclick="whileLoop()">While Loop</button>
+    <button onclick="doWhileLoop()">Do-While Loop</button>
+    <div id="output"></div>
+
+    <script>
+      function checkNumber() {
+        var num = prompt("Enter a number:");
+        num = parseInt(num);
+        var msg = "";
+        if (num > 0) {
+          msg = "Number is positive";
+        } else if (num < 0) {
+          msg = "Number is negative";
+        } else {
+          msg = "Number is zero";
+        }
+        if (num % 2 == 0) {
+          msg += " and even";
+        } else {
+          msg += " and odd";
+        }
+        document.getElementById("output").innerHTML = msg;
+      }
+
+      function forLoop() {
+        var txt = "For loop output: ";
+        for (var i = 1; i <= 10; i++) {
+          txt += i + " ";
+        }
+        document.getElementById("output").innerHTML = txt;
+      }
+
+      function whileLoop() {
+        var txt = "While loop output: ";
+        var i = 10;
+        while (i >= 1) {
+          txt += i + " ";
+          i--;
+        }
+        document.getElementById("output").innerHTML = txt;
+      }
+
+      function doWhileLoop() {
+        var txt = "Do-While loop output: ";
+        var i = 1;
+        do {
+          txt += i + " ";
+          i++;
+        } while (i <= 5);
+        document.getElementById("output").innerHTML = txt;
+      }
+    </script>
+  </body>
+</html>

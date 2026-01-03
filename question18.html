@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Question 18 - Create Manipulate Elements</title>
+    <style>
+      body {
+        font-family: Arial;
+        margin: 40px;
+      }
+      button {
+        padding: 10px 20px;
+        margin: 5px;
+      }
+      #container {
+        background: #ecf0f1;
+        padding: 20px;
+        margin: 20px 0;
+        min-height: 100px;
+      }
+      .item {
+        background: #3498db;
+        color: white;
+        padding: 10px;
+        margin: 5px;
+        border-radius: 5px;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Create and Manipulate Elements</h2>
+    <button onclick="appendElement()">Append Element</button>
+    <button onclick="prependElement()">Prepend Element</button>
+    <button onclick="removeElement()">Remove Last</button>
+    <button onclick="modifyElement()">Modify First</button>
+    <div id="container"></div>
+
+    <script>
+      var count = 0;
+
+      function appendElement() {
+        var div = document.createElement("div");
+        div.className = "item";
+        count++;
+        div.innerHTML = "Item " + count;
+        div.id = "item" + count;
+        document.getElementById("container").appendChild(div);
+      }
+
+      function prependElement() {
+        var div = document.createElement("div");
+        div.className = "item";
+        count++;
+        div.innerHTML = "Item " + count + " (prepended)";
+        div.id = "item" + count;
+        var container = document.getElementById("container");
+        container.insertBefore(div, container.firstChild);
+      }
+
+      function removeElement() {
+        var container = document.getElementById("container");
+        if (container.lastChild) {
+          container.removeChild(container.lastChild);
+        }
+      }
+
+      function modifyElement() {
+        var container = document.getElementById("container");
+        if (container.firstChild) {
+          container.firstChild.innerHTML = "Modified Item";
+          container.firstChild.style.background = "#e74c3c";
+        }
+      }
+    </script>
+  </body>
+</html>

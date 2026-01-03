@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Question 19 - Canvas Drawing</title>
+    <style>
+      body {
+        font-family: Arial;
+        margin: 40px;
+      }
+      canvas {
+        border: 2px solid #000;
+        margin: 20px 0;
+      }
+      button {
+        padding: 10px 20px;
+        margin: 5px;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Canvas Drawing Demo</h2>
+    <canvas id="myCanvas" width="600" height="400"></canvas>
+    <br />
+    <button onclick="drawRectangle()">Draw Rectangle</button>
+    <button onclick="drawCircle()">Draw Circle</button>
+    <button onclick="drawLine()">Draw Line</button>
+    <button onclick="drawText()">Draw Text</button>
+    <button onclick="clearCanvas()">Clear Canvas</button>
+
+    <script>
+      var canvas = document.getElementById("myCanvas");
+      var ctx = canvas.getContext("2d");
+
+      function drawRectangle() {
+        ctx.fillStyle = "#3498db";
+        ctx.fillRect(50, 50, 150, 100);
+        ctx.strokeStyle = "#2980b9";
+        ctx.lineWidth = 3;
+        ctx.strokeRect(50, 50, 150, 100);
+      }
+
+      function drawCircle() {
+        ctx.beginPath();
+        ctx.arc(350, 100, 50, 0, 2 * Math.PI);
+        ctx.fillStyle = "#e74c3c";
+        ctx.fill();
+        ctx.strokeStyle = "#c0392b";
+        ctx.lineWidth = 3;
+        ctx.stroke();
+      }
+
+      function drawLine() {
+        ctx.beginPath();
+        ctx.moveTo(50, 250);
+        ctx.lineTo(550, 250);
+        ctx.strokeStyle = "#2ecc71";
+        ctx.lineWidth = 5;
+        ctx.stroke();
+      }
+
+      function drawText() {
+        ctx.font = "30px Arial";
+        ctx.fillStyle = "#9b59b6";
+        ctx.fillText("Hello Canvas!", 200, 350);
+      }
+
+      function clearCanvas() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    </script>
+  </body>
+</html>

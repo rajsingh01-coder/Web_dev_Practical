@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Question 14 - Form Validation</title>
+    <style>
+      body {
+        font-family: Arial;
+        margin: 40px;
+      }
+      input {
+        display: block;
+        margin: 10px 0;
+        padding: 8px;
+        width: 300px;
+      }
+      button {
+        padding: 10px 20px;
+        margin-top: 10px;
+      }
+      .error {
+        color: red;
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Form Validation</h2>
+    <form id="myForm" onsubmit="return validateForm()">
+      <label>Name:</label>
+      <input type="text" id="name" oninput="checkName()" />
+      <span id="nameError" class="error"></span>
+
+      <label>Email:</label>
+      <input type="text" id="email" oninput="checkEmail()" />
+      <span id="emailError" class="error"></span>
+
+      <label>Phone:</label>
+      <input type="text" id="phone" oninput="checkPhone()" />
+      <span id="phoneError" class="error"></span>
+
+      <button type="submit">Submit</button>
+    </form>
+
+    <script>
+      function checkName() {
+        var name = document.getElementById("name").value;
+        var err = document.getElementById("nameError");
+        if (name.length == 0) {
+          err.innerHTML = "Name is required";
+          return false;
+        } else if (name.length < 3) {
+          err.innerHTML = "Name must be at least 3 characters";
+          return false;
+        } else {
+          err.innerHTML = "";
+          return true;
+        }
+      }
+
+      function checkEmail() {
+        var email = document.getElementById("email").value;
+        var err = document.getElementById("emailError");
+        var pattern = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
+        if (email.length == 0) {
+          err.innerHTML = "Email is required";
+          return false;
+        } else if (!pattern.test(email)) {
+          err.innerHTML = "Invalid email format";
+          return false;
+        } else {
+          err.innerHTML = "";
+          return true;
+        }
+      }
+
+      function checkPhone() {
+        var phone = document.getElementById("phone").value;
+        var err = document.getElementById("phoneError");
+        if (phone.length == 0) {
+          err.innerHTML = "Phone is required";
+          return false;
+        } else if (phone.length != 10) {
+          err.innerHTML = "Phone must be 10 digits";
+          return false;
+        } else if (isNaN(phone)) {
+          err.innerHTML = "Phone must contain only numbers";
+          return false;
+        } else {
+          err.innerHTML = "";
+          return true;
+        }
+      }
+
+      function validateForm() {
+        var n = checkName();
+        var e = checkEmail();
+        var p = checkPhone();
+        if (n && e && p) {
+          alert("Form submitted successfully!");
+          return true;
+        } else {
+          alert("Please fix the errors");
+          return false;
+        }
+      }
+    </script>
+  </body>
+</html>

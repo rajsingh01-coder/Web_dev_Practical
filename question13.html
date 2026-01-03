@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Question 13 - Functions and Scope</title>
+    <style>
+      body {
+        font-family: Arial;
+        margin: 40px;
+      }
+      button {
+        padding: 10px 20px;
+        margin: 10px;
+      }
+      #display {
+        margin-top: 20px;
+        background: #e8f4f8;
+        padding: 15px;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>User-Defined Functions and Scope</h2>
+    <button onclick="testFunctions()">Test Functions</button>
+    <button onclick="testScope()">Test Scope</button>
+    <div id="display"></div>
+
+    <script>
+      var globalVar = "I am global variable";
+
+      function add(x, y) {
+        return x + y;
+      }
+
+      function multiply(x, y) {
+        var result = x * y;
+        return result;
+      }
+
+      function greet(name) {
+        let greeting = "Hello " + name;
+        return greeting;
+      }
+
+      function testFunctions() {
+        var sum = add(5, 3);
+        var product = multiply(4, 6);
+        var msg = greet("John");
+        var output = "";
+        output += "add(5,3) = " + sum + "<br>";
+        output += "multiply(4,6) = " + product + "<br>";
+        output += msg + "<br>";
+        document.getElementById("display").innerHTML = output;
+      }
+
+      function testScope() {
+        var funcVar = "I am var (function scope)";
+        let blockLet = "I am let (block scope)";
+        const blockConst = "I am const (cannot reassign)";
+        var output = "";
+        output += "Global: " + globalVar + "<br>";
+        output += "Function var: " + funcVar + "<br>";
+        output += "Block let: " + blockLet + "<br>";
+        output += "Block const: " + blockConst + "<br><br>";
+        if (true) {
+          var insideVar = "var inside if block";
+          let insideLet = "let inside if block";
+        }
+        output += "After if block:<br>";
+        output += "insideVar accessible: " + insideVar + "<br>";
+        output += "insideLet accessible: undefined (block scoped)<br>";
+        document.getElementById("display").innerHTML = output;
+      }
+    </script>
+  </body>
+</html>

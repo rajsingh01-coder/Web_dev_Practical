@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Question 16 - Show Hide Toggle</title>
+    <style>
+      body {
+        font-family: Arial;
+        margin: 40px;
+      }
+      button {
+        padding: 10px 20px;
+        margin: 5px;
+      }
+      #content {
+        background: #ecf0f1;
+        padding: 20px;
+        margin: 20px 0;
+      }
+      .hidden {
+        display: none;
+      }
+      .active {
+        background: #3498db;
+        color: white;
+        border-left: 5px solid #2980b9;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Show/Hide and Toggle CSS Classes</h2>
+    <button onclick="showElement()">Show</button>
+    <button onclick="hideElement()">Hide</button>
+    <button onclick="toggleElement()">Toggle</button>
+    <button onclick="toggleClass()">Toggle Class</button>
+    <div id="content">This is the content that can be shown or hidden</div>
+
+    <script>
+      function showElement() {
+        var elem = document.getElementById("content");
+        elem.style.display = "block";
+      }
+
+      function hideElement() {
+        var elem = document.getElementById("content");
+        elem.style.display = "none";
+      }
+
+      function toggleElement() {
+        var elem = document.getElementById("content");
+        if (elem.style.display == "none") {
+          elem.style.display = "block";
+        } else {
+          elem.style.display = "none";
+        }
+      }
+
+      function toggleClass() {
+        var elem = document.getElementById("content");
+        if (elem.classList.contains("active")) {
+          elem.classList.remove("active");
+        } else {
+          elem.classList.add("active");
+        }
+      }
+    </script>
+  </body>
+</html>

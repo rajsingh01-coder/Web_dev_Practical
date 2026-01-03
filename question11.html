@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Question 11 - Arithmetic Calculator</title>
+    <style>
+      body {
+        font-family: Arial;
+        margin: 40px;
+      }
+      input,
+      select,
+      button {
+        padding: 8px;
+        margin: 5px;
+      }
+      #result {
+        margin-top: 20px;
+        font-size: 18px;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Basic Arithmetic Calculator</h2>
+    <input type="number" id="n1" placeholder="Enter first number" />
+    <select id="op">
+      <option value="+">+</option>
+      <option value="-">-</option>
+      <option value="*">*</option>
+      <option value="/">/</option>
+    </select>
+    <input type="number" id="n2" placeholder="Enter second number" />
+    <button onclick="calc()">Calculate</button>
+    <div id="result"></div>
+
+    <script>
+      function calc() {
+        var a = document.getElementById("n1").value;
+        var b = document.getElementById("n2").value;
+        var op = document.getElementById("op").value;
+        var res;
+        a = parseFloat(a);
+        b = parseFloat(b);
+        if (op == "+") {
+          res = a + b;
+        } else if (op == "-") {
+          res = a - b;
+        } else if (op == "*") {
+          res = a * b;
+        } else if (op == "/") {
+          if (b == 0) {
+            alert("Cannot divide by zero");
+            return;
+          }
+          res = a / b;
+        }
+        document.getElementById("result").innerHTML = "Result: " + res;
+      }
+    </script>
+  </body>
+</html>

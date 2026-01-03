@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Question 15 - DOM Manipulation</title>
+    <style>
+      body {
+        font-family: Arial;
+        margin: 40px;
+      }
+      button {
+        padding: 10px 20px;
+        margin: 10px;
+      }
+      #box {
+        width: 200px;
+        height: 100px;
+        background: #3498db;
+        color: white;
+        padding: 20px;
+        margin: 20px 0;
+      }
+      .highlight {
+        background: #e74c3c;
+        border: 3px solid #c0392b;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>DOM Manipulation Demo</h2>
+    <div id="box">This is a div element</div>
+    <button onclick="changeById()">Change by ID</button>
+    <button onclick="changeBySelector()">Change by Selector</button>
+    <button onclick="changeInnerHTML()">Change innerHTML</button>
+    <div id="output"></div>
+
+    <script>
+      function changeById() {
+        var elem = document.getElementById("box");
+        elem.style.background = "#2ecc71";
+        elem.innerHTML = "Changed using getElementById()";
+      }
+
+      function changeBySelector() {
+        var elem = document.querySelector("#box");
+        elem.style.background = "#9b59b6";
+        elem.style.fontSize = "20px";
+        elem.innerHTML = "Changed using querySelector()";
+      }
+
+      function changeInnerHTML() {
+        var elem = document.getElementById("output");
+        elem.innerHTML =
+          "<h3>New Content Added</h3><p>This was added using innerHTML</p>";
+        elem.style.background = "#f39c12";
+        elem.style.padding = "15px";
+      }
+    </script>
+  </body>
+</html>
